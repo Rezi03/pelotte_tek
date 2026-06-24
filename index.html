@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mon Atelier Laine 🧶</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+</head>
+<body>
+
+<header>
+  <div class="header-deco"></div>
+  <div class="header-inner">
+    <div class="header-brand">
+      <div class="header-logo">🧶</div>
+      <div>
+        <h1>Mon Atelier Laine</h1>
+        <p class="header-sub">Mes pelotes • mes projets • mes envies ✨</p>
+      </div>
+    </div>
+    <button class="dark-toggle" onclick="UI.toggleDark()" title="Mode sombre / clair">
+      <span id="dark-icon">🌙</span>
+    </button>
+  </div>
+</header>
+
+<nav id="main-nav">
+  <div class="nav-inner">
+    <button class="nav-btn active" data-tab="accueil" onclick="App.showTab('accueil')">
+      <span class="nav-icon">🏠</span><span class="nav-lbl">Accueil</span>
+    </button>
+    <button class="nav-btn" data-tab="stock" onclick="App.showTab('stock')">
+      <span class="nav-icon">🎀</span><span class="nav-lbl">Stock</span>
+    </button>
+    <button class="nav-btn" data-tab="wishlist" onclick="App.showTab('wishlist')">
+      <span class="nav-icon">💜</span><span class="nav-lbl">Wishlist</span>
+    </button>
+    <button class="nav-btn" data-tab="projets" onclick="App.showTab('projets')">
+      <span class="nav-icon">🪡</span><span class="nav-lbl">Projets</span>
+    </button>
+    <button class="nav-btn" data-tab="stats" onclick="App.showTab('stats')">
+      <span class="nav-icon">📊</span><span class="nav-lbl">Stats</span>
+    </button>
+    <button class="nav-btn" data-tab="calcul" onclick="App.showTab('calcul')">
+      <span class="nav-icon">🧮</span><span class="nav-lbl">Calcul</span>
+    </button>
+  </div>
+</nav>
+
+<main>
+
+  <!-- ▸ ACCUEIL ─────────────────────────────────────────── -->
+  <section id="tab-accueil" class="tab active">
+    <div class="quick-stats" id="quick-stats"></div>
+
+    <div class="home-block" id="home-deadlines-block" style="display:none">
+      <div class="home-block-hd"><h2>⚠️ Dates butoir proches</h2></div>
+      <div id="home-deadlines"></div>
+    </div>
+
+    <div class="home-block">
+      <div class="home-block-hd">
+        <h2>Projets en cours 🪡</h2>
+        <button class="btn btn-ghost btn-sm" onclick="App.showTab('projets')">Tout voir →</button>
+      </div>
+      <div id="home-wip" class="cards"></div>
+    </div>
+
+    <div class="home-block">
+      <div class="home-block-hd">
+        <h2>Mes couleurs 🎨</h2>
+        <button class="btn btn-ghost btn-sm" onclick="App.showTab('stock')">Gérer →</button>
+      </div>
+      <div id="home-palette" class="palette-wrap"></div>
+    </div>
+
+    <div class="home-block">
+      <div class="home-block-hd"><h2>Mes badges 🏅</h2></div>
+      <div id="home-badges" class="badges-grid"></div>
+    </div>
+  </section>
+
+  <!-- ▸ STOCK ──────────────────────────────────────────── -->
+  <section id="tab-stock" class="tab">
+    <div class="section-hd">
+      <h2>🎀 Mon stock</h2>
+      <div class="controls-row">
+        <label class="search-wrap">
+          <span>🔍</span>
+          <input type="text" id="stock-search" placeholder="Rechercher…" oninput="Stock.render()" />
+        </label>
+        <select id="stock-filter-mat" onchange="Stock.render()" class="pill-sel">
+          <option value="">Toutes matières</option>
+          <option>Laine</option><option>Acrylique</option><option>Coton</option>
+          <option>Mohair</option><option>Alpaga</option><option>Lin</option>
+          <option>Soie</option><option>Mélange</option>
+        </select>
+        <select id="stock-filter-weight" onchange="Stock.render()" class="pill-sel">
+          <option value="">Tous grammages</option>
+          <option>Lace</option><option>Fingering</option><option>Sport</option>
+          <option>DK</option><option>Worsted</option><option>Aran</option><option>Bulky</option>
+        </select>
+        <select id="stock-sort" onchange="Stock.render()" class="pill-sel">
+          <option value="date">Plus récents</option>
+          <option value="name">A → Z</option>
+          <option value="qty-desc">Quantité ↓</option>
+          <option value="qty-asc">Quantité ↑</option>
+        </select>
+        <button class="btn btn-primary" onclick="Stock.openAdd()">+ Ajouter</button>
+      </div>
+    </div>
+    <div id="stock-grid" class="cards"></div>
+  </section>
+
+  <!-- ▸ WISHLIST ────────────────────────────────────────── -->
+  <section id="tab-wishlist" class="tab">
+    <div class="section-hd">
+      <h2>💜 Wishlist</h2>
+      <div class="controls-row">
+        <select id="wish-filter" onchange="Wishlist.render()" class="pill-sel">
+          <option value="">Toutes</option>
+          <option value="haute">Priorité haute ⬆️</option>
+          <option value="moyenne">Priorité moyenne ➡️</option>
+          <option value="basse">Priorité basse ⬇️</option>
+          <option value="bought">Achetées ✅</option>
+        </select>
+        <button class="btn btn-primary" onclick="Wishlist.openAdd()">+ Ajouter</button>
+      </div>
+    </div>
+    <div id="wish-grid" class="cards"></div>
+  </section>
+
+  <!-- ▸ PROJETS ────────────────────────────────────────── -->
+  <section id="tab-projets" class="tab">
+    <div class="section-hd">
+      <h2>🪡 Projets</h2>
+      <div class="controls-row">
+        <select id="proj-filter" onchange="Projects.render()" class="pill-sel">
+          <option value="">Tous</option>
+          <option value="idée">💡 Idées</option>
+          <option value="en cours">🔵 En cours</option>
+          <option value="terminé">✅ Terminés</option>
+          <option value="abandonné">❌ Abandonnés</option>
+        </select>
+        <select id="proj-sort" onchange="Projects.render()" class="pill-sel">
+          <option value="date">Plus récents</option>
+          <option value="name">A → Z</option>
+          <option value="progress">Avancement</option>
+          <option value="deadline">Date butoir</option>
+        </select>
+        <button class="btn btn-icon" id="proj-view-toggle" onclick="Projects.toggleView()" title="Changer la vue">⊞</button>
+        <button class="btn btn-primary" onclick="Projects.openAdd()">+ Nouveau</button>
+      </div>
+    </div>
+    <div id="proj-grid" class="cards"></div>
+  </section>
+
+  <!-- ▸ STATS ──────────────────────────────────────────── -->
+  <section id="tab-stats" class="tab">
+    <div class="section-hd"><h2>📊 Statistiques</h2></div>
+    <div id="stats-content"></div>
+  </section>
+
+  <!-- ▸ CALCUL ─────────────────────────────────────────── -->
+  <section id="tab-calcul" class="tab">
+    <div class="section-hd"><h2>🧮 Calculateur</h2></div>
+    <div id="calc-content"></div>
+  </section>
+
+</main>
+
+<!-- ══════════════════════════════════════════════════════════
+     MODAL : STOCK
+══════════════════════════════════════════════════════════ -->
+<div class="overlay" id="modal-stock" onclick="UI.overlayClick(event,'modal-stock')">
+  <div class="modal">
+    <button class="modal-close" onclick="UI.closeModal('modal-stock')">✕</button>
+    <h3 id="modal-stock-title">🎀 Nouvelle pelote</h3>
+    <input type="hidden" id="se-id" />
+    <div class="form-grid">
+      <div class="field full"><label>Nom *</label><input id="se-name" placeholder="ex: Pure Wool" /></div>
+      <div class="field"><label>Marque</label><input id="se-brand" placeholder="ex: Drops" /></div>
+      <div class="field"><label>Coloris</label><input id="se-colorname" placeholder="ex: Cerise" /></div>
+      <div class="field"><label>Couleur</label><input type="color" id="se-color" value="#f472b6" /></div>
+      <div class="field"><label>Matière</label>
+        <select id="se-mat"><option value="">–</option>
+          <option>Laine</option><option>Acrylique</option><option>Coton</option>
+          <option>Mohair</option><option>Alpaga</option><option>Lin</option>
+          <option>Soie</option><option>Mélange</option></select>
+      </div>
+      <div class="field"><label>Grammage</label>
+        <select id="se-weight"><option value="">–</option>
+          <option>Lace</option><option>Fingering</option><option>Sport</option>
+          <option>DK</option><option>Worsted</option><option>Aran</option><option>Bulky</option></select>
+      </div>
+      <div class="field"><label>Quantité 🧶</label><input type="number" id="se-qty" value="1" min="0" /></div>
+      <div class="field"><label>Mètres / pelote</label><input type="number" id="se-meters" placeholder="ex: 200" /></div>
+      <div class="field"><label>Prix / pelote (€)</label><input type="number" id="se-price" placeholder="4.50" step="0.01" /></div>
+      <div class="field"><label>Boutique</label><input id="se-shop" placeholder="ex: LBC, Mondial…" /></div>
+      <div class="field full"><label>Notes</label><textarea id="se-notes" placeholder="Composition, tension recommandée, idées…"></textarea></div>
+      <div class="field full">
+        <label>Photo</label>
+        <div class="upload-zone" onclick="document.getElementById('se-img-file').click()">
+          <span>📷</span> Cliquer pour ajouter une photo
+          <input type="file" id="se-img-file" accept="image/*" onchange="UI.previewSingle(this,'se-img-preview')" />
+        </div>
+        <img id="se-img-preview" class="img-preview" style="display:none" />
+      </div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" onclick="UI.closeModal('modal-stock')">Annuler</button>
+      <button class="btn btn-primary" onclick="Stock.save()">Enregistrer 💾</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     MODAL : WISHLIST
+══════════════════════════════════════════════════════════ -->
+<div class="overlay" id="modal-wish" onclick="UI.overlayClick(event,'modal-wish')">
+  <div class="modal">
+    <button class="modal-close" onclick="UI.closeModal('modal-wish')">✕</button>
+    <h3 id="modal-wish-title">💜 Ajouter un désir</h3>
+    <input type="hidden" id="we-id" />
+    <div class="form-grid">
+      <div class="field full"><label>Nom *</label><input id="we-name" placeholder="ex: Cashmere Lux" /></div>
+      <div class="field"><label>Marque</label><input id="we-brand" placeholder="ex: Lang Yarns" /></div>
+      <div class="field"><label>Coloris</label><input id="we-colorname" placeholder="ex: Lavande" /></div>
+      <div class="field"><label>Couleur</label><input type="color" id="we-color" value="#a78bfa" /></div>
+      <div class="field"><label>Prix estimé (€)</label><input type="number" id="we-price" placeholder="12.00" step="0.01" /></div>
+      <div class="field"><label>Priorité</label>
+        <select id="we-prio">
+          <option value="haute">⬆️ Haute</option>
+          <option value="moyenne" selected>➡️ Moyenne</option>
+          <option value="basse">⬇️ Basse</option>
+        </select>
+      </div>
+      <div class="field full"><label>Lien boutique</label><input id="we-link" placeholder="https://…" /></div>
+      <div class="field full"><label>Notes</label><textarea id="we-notes" placeholder="Quantité souhaitée, projet en tête…"></textarea></div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" onclick="UI.closeModal('modal-wish')">Annuler</button>
+      <button class="btn btn-primary" onclick="Wishlist.save()">Enregistrer 💾</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     MODAL : PROJET
+══════════════════════════════════════════════════════════ -->
+<div class="overlay" id="modal-proj" onclick="UI.overlayClick(event,'modal-proj')">
+  <div class="modal modal-wide">
+    <button class="modal-close" onclick="UI.closeModal('modal-proj')">✕</button>
+    <h3 id="modal-proj-title">🪡 Nouveau projet</h3>
+    <input type="hidden" id="pe-id" />
+    <div class="form-grid">
+
+      <div class="field full"><label>Nom *</label><input id="pe-name" placeholder="ex: Pull colorblock" /></div>
+      <div class="field"><label>Type</label>
+        <select id="pe-type"><option>Tricot</option><option>Crochet</option><option>Macramé</option><option>Autre</option></select>
+      </div>
+      <div class="field"><label>Statut</label>
+        <select id="pe-status" onchange="Projects.onStatusChange()">
+          <option value="idée">💡 Idée</option>
+          <option value="en cours" selected>🔵 En cours</option>
+          <option value="terminé">✅ Terminé</option>
+          <option value="abandonné">❌ Abandonné</option>
+        </select>
+      </div>
+      <div class="field"><label>Avancement (%)</label><input type="number" id="pe-progress" value="0" min="0" max="100" /></div>
+
+      <div class="form-section full">📅 Dates</div>
+      <div class="field"><label>Date début</label><input type="date" id="pe-start" /></div>
+      <div class="field"><label>Date fin</label><input type="date" id="pe-end" /></div>
+      <div class="field"><label>Date butoir 🎯</label><input type="date" id="pe-deadline" /></div>
+      <div class="field full">
+        <label>Cadeau 🎁</label>
+        <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:4px;">
+          <label class="toggle-wrap">
+            <input type="checkbox" id="pe-gift" onchange="Projects.onGiftChange()" />
+            <span class="toggle-track"><span class="toggle-thumb"></span></span>
+            <span class="toggle-lbl">C'est un cadeau</span>
+          </label>
+          <input id="pe-gift-for" placeholder="Pour qui ? ex: Maman, Lisa…"
+                 style="display:none;flex:1;min-width:150px;" />
+        </div>
+      </div>
+
+      <div class="form-section full">📋 Patron & Tension</div>
+      <div class="field full"><label>Patron</label><input id="pe-pattern" placeholder="Nom ou lien vers le patron" /></div>
+      <div class="field"><label>Aiguilles / Crochets</label><input id="pe-needle" placeholder="ex: 4.5mm circulaires" /></div>
+      <div class="field"><label>Tension patron</label><input id="pe-tension-p" placeholder="ex: 20m × 28r / 10cm" /></div>
+      <div class="field"><label>Tension obtenue</label><input id="pe-tension-r" placeholder="ex: 22m × 30r / 10cm" /></div>
+
+      <div class="form-section full">🧶 Pelotes utilisées</div>
+      <div class="field full"><label>Saisie libre</label><input id="pe-yarn" placeholder="ex: Drops Air rose, 3 pelotes" /></div>
+      <div class="field full">
+        <label>Depuis mon stock <span style="font-weight:500;opacity:.7">(optionnel — cliquer pour sélectionner)</span></label>
+        <div id="linked-yarn-chips" class="yarn-chips"></div>
+      </div>
+
+      <div class="form-section full">📸 Notes & Photos</div>
+      <div class="field full"><label>Notes</label><textarea id="pe-notes" placeholder="Modifications, astuces, détails…"></textarea></div>
+      <div class="field full">
+        <label>Photos</label>
+        <div class="upload-zone" onclick="document.getElementById('pe-imgs-file').click()">
+          <span>📷</span> Ajouter des photos (plusieurs possibles)
+          <input type="file" id="pe-imgs-file" accept="image/*" multiple onchange="Projects.addImgs(this)" />
+        </div>
+        <div id="pe-imgs-preview" class="img-preview-grid"></div>
+      </div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" onclick="UI.closeModal('modal-proj')">Annuler</button>
+      <button class="btn btn-primary" onclick="Projects.save()">Enregistrer 💾</button>
+    </div>
+  </div>
+</div>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox" onclick="UI.closeLightbox()">
+  <button class="lightbox-close" onclick="UI.closeLightbox()">✕</button>
+  <img id="lightbox-img" src="" alt="" />
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<!-- Badge popup -->
+<div class="badge-popup" id="badge-popup"></div>
+
+<script src="js/db.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/badges.js"></script>
+<script src="js/stock.js"></script>
+<script src="js/wishlist.js"></script>
+<script src="js/projects.js"></script>
+<script src="js/calculator.js"></script>
+<script src="js/stats-detail.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

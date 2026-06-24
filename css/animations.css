@@ -1,0 +1,56 @@
+/* ═══════════════════════════════════════════════════════════
+   ANIMATIONS
+═══════════════════════════════════════════════════════════ */
+
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes popIn {
+  from { opacity: 0; transform: scale(.88); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+@keyframes wobble {
+  0%, 100% { transform: rotate(-4deg); }
+  50%       { transform: rotate(4deg); }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: .6; }
+}
+
+@keyframes badgeGlow {
+  from { box-shadow: 0 0 6px 0 rgba(219,39,119,.3); }
+  to   { box-shadow: 0 0 18px 4px rgba(219,39,119,.5); }
+}
+
+@keyframes slideIn {
+  from { transform: translateX(100%); opacity: 0; }
+  to   { transform: translateX(0);    opacity: 1; }
+}
+
+@keyframes countUp {
+  from { opacity: 0; transform: translateY(10px) scale(.9); }
+  to   { opacity: 1; transform: translateY(0)    scale(1); }
+}
+
+/* Card stagger animation */
+.card { animation: fadeSlideUp .3s ease both; }
+.cards .card:nth-child(1)  { animation-delay: .00s; }
+.cards .card:nth-child(2)  { animation-delay: .04s; }
+.cards .card:nth-child(3)  { animation-delay: .08s; }
+.cards .card:nth-child(4)  { animation-delay: .12s; }
+.cards .card:nth-child(5)  { animation-delay: .16s; }
+.cards .card:nth-child(6)  { animation-delay: .20s; }
+.cards .card:nth-child(7)  { animation-delay: .24s; }
+.cards .card:nth-child(8)  { animation-delay: .28s; }
+.cards .card:nth-child(n+9){ animation-delay: .30s; }
+
+/* Smooth focus ring */
+*:focus-visible {
+  outline: 3px solid rgba(219,39,119,.5);
+  outline-offset: 2px;
+}
